@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>《便利商店》美術組 核銷須知測驗</title>
+<title>《這位爸爸》美術組 核銷須知測驗</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
@@ -318,7 +318,7 @@ input:-webkit-autofill:focus {
   <button class="sun-btn" onclick="openAdminModal()" title="管理員入口">☀️</button>
   <div class="card" style="max-width:400px;width:100%;text-align:center;margin:0 auto;">
     <div class="pw-icon">📋</div>
-    <div class="pw-title">《便利商店》美術組</div>
+    <div class="pw-title">《這位爸爸》美術組</div>
     <div class="pw-sub">核銷須知 線上測驗</div>
     <div class="pw-fields">
       <input type="tel" id="pw-input" placeholder="請輸入測驗密碼" autocomplete="one-time-code" style="color:#1e293b;-webkit-text-fill-color:#1e293b;">
@@ -333,14 +333,14 @@ input:-webkit-autofill:focus {
   <button class="sun-btn" onclick="openAdminModal()" title="管理員入口">☀️</button>
   <div class="cover-card card">
     <div class="cover-tag">美術組 核銷須知</div>
-    <h1 class="cover-title">《便利商店》美術組<br>核銷須知測驗</h1>
+    <h1 class="cover-title">《這位爸爸》美術組<br>核銷須知測驗</h1>
     <p class="cover-desc">請仔細閱讀每一題後再作答，完成後可查看詳細解析</p>
     <div class="cover-stats">
-      <div class="stat"><div class="stat-n">27</div><div class="stat-l">題目總數</div></div>
+      <div class="stat"><div class="stat-n">30</div><div class="stat-l">題目總數</div></div>
       <div class="stat"><div class="stat-n">80%</div><div class="stat-l">及格標準</div></div>
     </div>
     <div class="cover-note">
-      📌 本測驗包含 <strong>9 題單選</strong>、<strong>9 題多選</strong>、<strong>9 題是非</strong><br>
+      📌 本測驗包含 <strong>10 題單選</strong>、<strong>10 題多選</strong>、<strong>10 題是非</strong><br>
       📌 每題依序作答，不可跳題<br>
       📌 可重複作答，每次均記錄成績
     </div>
@@ -356,8 +356,8 @@ input:-webkit-autofill:focus {
 <div id="screen-quiz" class="screen" style="display:none">
   <div class="quiz-top">
     <div class="quiz-top-row">
-      <span class="quiz-label">便利商店 美術組</span>
-      <span class="quiz-count" id="quiz-count">1 / 27</span>
+      <span class="quiz-label">這位爸爸 美術組</span>
+      <span class="quiz-count" id="quiz-count">1 / 30</span>
     </div>
     <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
   </div>
@@ -456,151 +456,169 @@ let addDoc, collection, getDocs, query, orderBy, serverTimestamp, deleteDoc, fir
 const PW_TAKER = '60049018';
 const PW_ADMIN = '5897';
 const PASS_PCT = 0.80;
+const QUIZ_ID = 'zhewei-baba';
 
 /* ══ QUESTIONS ══ */
 const QS = [
   { id:1, type:'single',
-    q:'轅年視覺創意股份有限公司的統一編號是多少？',
-    opts:['42865759','54334222','52859974','90483301'],
-    ans:[0], page:'p.1, p.34',
-    exp:'簡報封面及第34頁三聯式發票範例均明確標示，本公司「轅年視覺創意股份有限公司」統一編號為 42865759。三聯式發票買受人欄位必須填寫此統編。' },
+    q:'《這位爸爸》的單據抬頭與統一編號，下列何者正確？',
+    opts:['有花影業製作有限公司／90027579','有花影業製作股份有限公司／90027579','有花影業製作股份有限公司／42865759','轅年視覺創意股份有限公司／42865759'],
+    ans:[1], page:'p.1、p.30',
+    exp:'本片抬頭是「有花影業製作股份有限公司」，統一編號 90027579。注意「股份」兩個字不能漏掉。' },
   { id:2, type:'single',
-    q:'每週什麼時候需要交帳？',
-    opts:['每週一 下午兩點','每週三 下午兩點','每週五 下午五點','每週三 下午五點'],
-    ans:[1], page:'p.6',
-    exp:'根據核銷須知第6頁，每週固定於週三下午兩點交帳，請提早備妥核銷資料，逾時恕不受理。' },
+    q:'這部片每週什麼時候收帳？',
+    opts:['每週一','每週三 下午兩點','每週五','每週日'],
+    ans:[2], page:'p.6',
+    exp:'本片改成每週五收帳，交帳時要附便條註明回帳金額。實際收帳日期以美術組日程表為準。' },
   { id:3, type:'single',
-    q:'關於過夜停車費的報帳上限與規定，下列何者正確？',
-    opts:['無上限，實報實銷','上限為每日 $150','上限為 $250，且需打統編並用鉛筆註明車牌、事由及地點','上限為 $500，且不需註明車牌與場景'],
-    ans:[2], page:'p.9',
-    exp:'根據核銷須知第9頁，過夜停車費上限為 $250。核銷時需打上公司統編，並於收據空白處以鉛筆標明車牌號碼、停車事由及停車地點。' },
+    q:'當月的單據最晚要在什麼時候交？',
+    opts:['隔月10號前','隔月月底前','每月最後一天前','拍攝結束後一次交'],
+    ans:[2], page:'p.6',
+    exp:'當月單據請在每月最後一天前交，不要拖到下個月。' },
   { id:4, type:'single',
-    q:'關於高鐵車資的核銷與補貼標準，下列敘述何者正確？',
-    opts:['全額核銷商務車廂車資','全額核銷標準車廂車資，不需提供購票證明','僅補貼「台鐵自強號費用」，手機購票需下載電子購票證明並打公司抬頭統編','不予補貼高鐵車資，僅限搭乘台鐵'],
-    ans:[2], page:'p.10, p.11',
-    exp:'根據核銷須知第10、11頁，搭乘高鐵僅補貼等同台鐵自強號之費用。以手機或網頁購票者，須下載電子購票證明，並打上公司抬頭及統編方可核銷。' },
+    q:'製作費單據上的品項、數量等資訊，要用什麼方式寫在哪裡？',
+    opts:['用原子筆寫在單據正面空白處','用鉛筆寫在單據正面空白處','用鉛筆寫在單據背面','另外寫在便利貼上貼在單據上'],
+    ans:[2], page:'p.7、p.9',
+    exp:'本片公司規定：要用鉛筆寫在單據背面，不要用原子筆，也不要寫在正面空白處。' },
   { id:5, type:'single',
-    q:'「免用統一發票收據」單張核銷金額上限是多少？若超過該金額應如何處理？',
-    opts:['上限 3,000 元，超過不予核銷','上限 5,000 元，超過請店家分多張收據開立核銷','上限 10,000 元，超過需強制開立三聯式發票','無金額上限限制'],
-    ans:[1], page:'p.8',
-    exp:'根據核銷須知第8頁，免用統一發票收據每張上限為 5,000 元。若單筆消費超過此金額，須請店家拆分為多張收據分別開立，不可合開超額收據。' },
+    q:'前製期（10/1～12/25）餐費一天可以報幾餐？',
+    opts:['一餐','兩餐','三餐','以一天150元為上限，不限餐數'],
+    ans:[0], page:'p.16',
+    exp:'前製期 10/1～12/25 一天限報一餐；開拍前 12/26～1/9 一天限報二餐；收尾期每人每天限報一餐。' },
   { id:6, type:'single',
-    q:'關於電子發票的列印與核銷要求，下列何者正確？',
-    opts:['不需交易明細，直接裁切發票部分黏貼即可','必須以 A4 列印，不需裁切或黏貼，且皆須附上該發票購物清單或交易明細','可以用手機截圖畫面直接傳給會計報帳','必須折成發票大小後，加蓋發票專用章'],
-    ans:[1], page:'p.7',
-    exp:'根據核銷須知第7頁，電子發票必須以 A4 完整列印，不可裁切，並須附上購物清單或交易明細。不接受手機截圖或裁切後黏貼的方式。' },
+    q:'本片的餐費補貼標準，下列何者正確？',
+    opts:['早餐／宵夜 70元，午餐／晚餐 90元','早餐／宵夜 50元，午餐／晚餐 80元','早餐／宵夜 60元，午餐／晚餐 90元','每餐一律 100元'],
+    ans:[2], page:'p.16',
+    exp:'本片補貼標準：早餐 60元、午餐 90元、晚餐 90元、宵夜 60元。' },
   { id:7, type:'single',
-    q:'關於電話費核銷的報支程序與限制，下列何者正確？',
-    opts:['可以直接核銷月租費與通話費，無須申請','需先向製片申請後採實報實銷（不含月租費），並以個人勞報核銷、附上電話帳單及通話明細','只能核銷月租費，通話費一律自理','不需附通話明細，帳單及通話明細缺一不可'],
-    ans:[1], page:'p.11',
-    exp:'根據核銷須知第11頁，電話費須先向製片申請，以實報實銷方式報支（不含月租費），以個人勞務報酬單核銷，並附上電話帳單及通話明細。' },
+    q:'加油時，油資金額要怎麼加？',
+    opts:['加滿就好，金額不限','金額要加到尾數為 5 或 0 的整數','金額要加到百元整數','金額要加到尾數為 9'],
+    ans:[1], page:'p.17',
+    exp:'油資請加到尾數為 5 或 0 的整數，並打上車號及統編。' },
   { id:8, type:'single',
-    q:'執行業務所得（9A代號，如個人租借），單筆給付金額達多少以上且未提供工會證明時，會代扣 10% 所得稅及 2.11% 補充保費？',
-    opts:['$20,000','$20,010','$29,500','$90,501'],
-    ans:[0], page:'p.26, p.27',
-    exp:'根據核銷須知第26、27頁，執行業務所得（9A）單筆給付達 $20,000（含）以上，若未提供合格工會繳費證明，須代扣 10% 所得稅及 2.11% 補充保費。' },
-  { id:9, type:'multi',
-    q:'向美術會計申請廠商款時，需提供哪些文件及資訊（複選）',
-    opts:['包含品項、數量、金額及廠商之報價單','發票影本即可，不需要提供發票正本','場景與場景編號','存摺封面（收款對象需與發票開立廠商或簽約對象相同）','相關日期（如拍攝/取貨/租借/歸還日期）'],
-    ans:[0,2,3,4], page:'p.17',
-    exp:'根據核銷須知第17頁，申請廠商款必須提供：含品項/數量/金額之報價單、場景與場景編號、存摺封面（收款方須與發票廠商一致）、及相關日期。發票必須提供正本，影本不符規定。' },
-  { id:10, type:'multi',
-    q:'關於每週回帳的分類與申報單位，下列哪些敘述是正確的？（複選）',
-    opts:['生活費請以「個人」為單位交帳','基本組耗材（如大力膠、噴膠、噴漆、束帶、垃圾袋）不需與生活費、製作費分開','製作費請以「小組」為單位交帳，註明每位組員回帳金額','回帳時必須將生活費、製作費及基本組耗材分開，並以日期將發票排序'],
-    ans:[0,2,3], page:'p.6',
-    exp:'根據核銷須知第6頁，生活費以個人為單位、製作費以小組為單位交帳，並須詳列每位組員金額。基本組耗材必須與生活費、製作費分開，且所有發票需按日期排序。' },
+    q:'路邊停車單要到哪裡繳費？',
+    opts:['任何超商都可以，不用打統編','統一到全家繳費並打統編','統一到 7-11 繳費','只能用手機 App 繳費'],
+    ans:[1], page:'p.19',
+    exp:'本片規定路邊停車單統一到全家繳費並打統編，全家的繳費收據不要剪開。' },
+  { id:9, type:'single',
+    q:'租賃所得（個人租借、場地租借）單筆給付金額達多少，就要代扣 10% 所得稅及 2.11% 補充保費？',
+    opts:['$10,000（含）以上','$20,000（含）以上','$29,500（含）以上','$90,501（含）以上'],
+    ans:[1], page:'p.40',
+    exp:'租賃所得單筆 $20,000（含）以上，要代扣 10% 所得稅及 2.11% 補充保費。執行業務所得則是 $20,001 以上，有工會證明可免扣補充保費。' },
+  { id:10, type:'single',
+    q:'報帳照片要上傳到哪一個雲端資料夾？',
+    opts:['99 會計報帳 > 04 報帳照片','03報帳相關 > 05報帳照片','02 報帳單 > 照片','傳 LINE 給美術會計就好'],
+    ans:[1], page:'p.10',
+    exp:'本片的報帳照片請上傳到「03報帳相關 > 05報帳照片」，檔名要和單據金額相符，金額不要加千分位逗號。' },
+
   { id:11, type:'multi',
-    q:'在製作費單據上，關於陳設組與現場組的鉛筆註記規範，下列哪些是正確的？（複選）',
-    opts:['陳設組需在空白處以鉛筆註明：購買人/場景編號/品項名稱/數量','若購買的物品數量僅為 1，為了省時，不需註明數量 X1','現場組需在空白處以鉛筆註明：購買人/場次/演員/品項名稱/數量','若為租賃物品，必須額外註明「租期」'],
-    ans:[0,2,3], page:'p.14, p.15',
-    exp:'根據核銷須知第14、15頁，陳設組須標記購買人/場景編號/品項/數量；現場組須標記購買人/場次/演員/品項/數量。即使數量為1也必須寫 X1，不可省略。租賃物品需額外標記租期。' },
+    q:'申請廠商款時，下列哪些是正確的？（複選）',
+    opts:['單筆 5 萬元以上，要附費用計算明細，加上合約、報價單或估價單','押金一律由公司出款，並退回公司帳戶','要蓋章的文件，先請製片確認','請款單在出款前一天提出即可'],
+    ans:[0,1,2], page:'p.5',
+    exp:'公司每週五出款，請款單要在出款日 10 天前提出，不是前一天。5 萬元以上要附計算明細和合約或報價單；押金由公司出款並退回公司帳戶；要蓋章的文件先請製片確認。' },
   { id:12, type:'multi',
-    q:'關於設計組與平面組在核銷時的特殊規範，下列哪些是正確的？（複選）',
-    opts:['平面輸出或設計品發包，核銷時需附上印刷尺寸、個別數量','為節省發票張數，不同場景的雜支與支出，應盡可能合併開在同一張發票中','購買零件及耗材需於空白處以鉛筆註明用途','報帳照片必須以實品拍攝為主，僅提供設計圖檔無法進行核銷'],
-    ans:[0,2,3], page:'p.14, p.16',
-    exp:'根據核銷須知第14、16頁，平面輸出須附印刷尺寸及個別數量；零件耗材須以鉛筆標記用途；報帳照片必須為實品拍攝。不同場景的費用不得合併開立在同一張發票中。' },
-  { id:13, type:'single',
-    q:'美術組在雲端上傳報帳照片時，關於檔名中「金額」的標記規範，下列何者正確？',
-    opts:['1,940','22,250','5897','照片檔名不需要標註金額，只需寫購買的品項和購買人名字即可'],
-    ans:[2], page:'p.18, p.19',
-    exp:'根據核銷須知第18、19頁，雲端上傳報帳照片時，檔名中的金額不可加千分位逗號。1,940 和 22,250 因含逗號不符規定；5897 才是正確格式（無逗號直接寫數字）。' },
+    q:'下列哪些支出需要「分開開立發票」？（複選）',
+    opts:['吃的跟用的','不同場景的支出','購買跟租借','同一場景、同一天買的同類道具'],
+    ans:[0,1,2], page:'p.6、p.7',
+    exp:'吃的跟用的、不同場景、購買跟租借，都要分開開發票。同一場景同一天買的同類道具可以開在同一張。' },
+  { id:13, type:'multi',
+    q:'租借道具時，單據背面要用鉛筆寫上哪些資訊？（複選）',
+    opts:['租期','每日租金','品項名稱與數量','出租人的身分證字號'],
+    ans:[0,1,2], page:'p.7、p.9',
+    exp:'租借物品除了品項和數量，還要寫租期及每天租金。身分證影本是勞報單才需要附的，不用寫在單據上。' },
   { id:14, type:'multi',
-    q:'當單據遺失、不合格或發生無單據支出時，以下哪些補單據的做法符合規定？（複選）',
-    opts:['若沒有任何單據或截圖附件，只要口頭向會計登記說明，即可直接通融核銷','外幣付款核銷時，需附上支付當日或扣款當日台灣銀行歷史匯率的「即期賣出」匯率證明','應補上與該筆支出等值、且類別為「非餐飲、非交通」的合格發票或收據','需提供原始交易畫面、對話紀錄、或寫明姓名與聯絡電話之領據（載明品項與金額）作為證明'],
-    ans:[1,2,3], page:'p.12, p.13',
-    exp:'根據核銷須知第12、13頁，外幣核銷須附台灣銀行即期賣出匯率；無單據時需補等值的非餐飲非交通合格單據，並提供交易紀錄、截圖或領據。口頭說明無任何附件者，不得核銷。' },
+    q:'關於補單據，下列哪些是正確的？（複選）',
+    opts:['要用「同一品項類型」的合格發票補單','補單用的收據，單張不可以超過 5,000 元','可以用餐飲發票補道具費','要附原始單據、訂單頁面、截圖、對話紀錄或領據等，內容要有日期、品項、數量及金額'],
+    ans:[0,1,3], page:'p.12',
+    exp:'本片補單要用同一品項類型的發票，不能用餐飲發票補道具費。補單收據單張不可超過 5,000 元，也要附原始證明，沒有附件不得核銷。' },
   { id:15, type:'multi',
-    q:'關於公有停車格的核銷流程，下列哪些是正確的？（複選）',
-    opts:['公有停車格需連同「停車單」與「繳費收據」一同核銷，僅有繳費收據者不得核銷','若一張超商繳費明細對應多張停車單，為了方便黏貼，應將明細剪開分別黏貼','停車單遺失時，可上當地停管處網頁列印已繳證明，與繳費收據一同繳交','以第三方支付或銀行扣款者，需至停管處網頁輸入抬頭統編列印繳費收據，與原始停車單一同繳交'],
-    ans:[0,2,3], page:'p.9',
-    exp:'根據核銷須知第9頁，公有停車格核銷需同時提供停車單與繳費收據；超商繳費明細不可剪開；停車單遺失可至停管處官網列印已繳證明；第三方支付者需至停管處輸入統編列印收據，與原始停車單一同繳交。' },
+    q:'在二手市場或市集買道具，老闆沒有合格單據，要怎麼處理？（複選）',
+    opts:['請賣家列出買賣物品清單或估價單','付現金：請收款人簽署支出證明單，並留下賣家聯絡資訊','轉帳：附上轉帳證明','拍一張道具照片就可以，不用其他證明'],
+    ans:[0,1,2], page:'p.13',
+    exp:'公司要確認錢真的有付給簽收人，所以要有物品清單、收款人簽名（或轉帳證明）和賣家聯絡資訊，只有照片不行。' },
   { id:16, type:'multi',
-    q:'關於「免用統一發票收據」之合格條件與使用限制，下列哪些是正確的？（複選）',
-    opts:['收據上需同時加蓋店家的「免用統一發票專用章」及「負責人小章」（大小章缺一不可）','如果因其他科目預算不足，可以彈性拿多出來的餐飲收據去充抵核銷道具費','若店家蓋成「統一發票專用章」，因印章不合規定，此收據將視為無效單據','店家若未填寫買受人抬頭及統編，應留白交由美術會計統一於報帳前處理'],
-    ans:[0,2,3], page:'p.8',
-    exp:'根據核銷須知第8頁，免用統一發票收據須同時蓋「免用統一發票專用章」及「負責人小章」（大小章缺一不可）。蓋成「統一發票專用章」即為無效。不同科目費用不可互相充抵；統編留白由美術會計統一處理。' },
+    q:'網購沒有合格發票時，下列哪些附件是正確的？（複選）',
+    opts:['轉帳或刷卡：附訂單商品資訊＋扣款或刷卡證明','蝦皮智取店取貨：附取件機台的取貨證明（可對照訂單編號）','超商取貨付款：附超商代收的繳款收據','現金交易：只附訂單截圖就可以'],
+    ans:[0,1,2], page:'p.13',
+    exp:'現金交易除了訂單商品資訊，還要多簽一張支出證明單，只附訂單截圖不夠。' },
   { id:17, type:'multi',
-    q:'關於三聯式統一發票的核銷規範，下列哪些敘述是正確的？（複選）',
-    opts:['若發票上的大寫金額填寫錯誤，不可直接塗改，必須請店家重新開立新發票','買受人抬頭必須為「轅年視覺創意股份有限公司」，統一編號需為「42865759」','若發票不小心開成二聯式發票，核銷時直接加蓋公司統編章即可視為合格發票','三聯式發票報帳時，必須同時提供「扣抵聯」與「收執聯」兩聯正本，缺一不可'],
-    ans:[0,1,3], page:'p.34',
-    exp:'根據核銷須知第34頁，三聯式發票大寫金額錯誤不得塗改，須重新開立；買受人必須填寫轅年視覺創意股份有限公司及統編42865759；開成二聯式無法補救；需同時提供扣抵聯與收執聯正本。' },
+    q:'網購國外物品要核銷時，下列哪些是正確的？（複選）',
+    opts:['以最後實際的信用卡帳單、帳戶扣款或超商付款金額為準','要附信用卡帳單明細、扣款或繳款證明','運費、關稅、國際快遞、匯款手續費要跟商品一起報','以台灣銀行即期買入匯率自行換算即可'],
+    ans:[0,1,2], page:'p.14',
+    exp:'本片不用自己查匯率換算，而是以實際的信用卡帳單或扣款金額為準，並附上證明。運費、關稅等費用要跟商品一起報。' },
   { id:18, type:'multi',
-    q:'下列哪些情況會導致工會證明被判定為「不合格」而無法免扣二代健保補充保費？（複選）',
-    opts:['提供工會開立之載有被保險人姓名、且清楚標註所屬繳費月份的繳費收據','工會繳費證明上漏掉「被保險人姓名」','僅提供職業工會會員證（此證件通常只寫加保日，無法核對當下的在保狀況）','工會繳費證明上沒有明確寫出該筆會費所屬的「繳費期間（年月）」'],
-    ans:[1,2,3], page:'p.28, p.29',
-    exp:'根據核銷須知第28、29頁，合格工會證明須載明被保險人姓名及繳費期間（年月）。漏掉姓名、僅提供會員證（只寫加保日，無法核對在保狀態）、或未標明繳費期間，均為不合格，仍需代扣補充保費。' },
-  { id:19, type:'tf',
-    q:'若發票因為漏打統編，請店家於發票上補蓋「統一發票專用章」店章，該張發票即可視為合格發票進行核銷。',
-    opts:['正確 (True)','錯誤 (False)'],
-    ans:[1], page:'p.7',
-    exp:'根據核銷須知第7頁，發票漏打統編時，不得以補蓋店章方式補救。正確做法是請店家重新開立含正確統編的發票，補蓋店章後的發票仍視為無效單據。' },
-  { id:20, type:'tf',
-    q:'為了減少開立發票的數量，不同場景所使用的陳設道具，可以開在同一張發票內。',
-    opts:['正確 (True)','錯誤 (False)'],
-    ans:[1], page:'p.5',
-    exp:'根據核銷須知第5頁，不同場景的費用必須分別開立發票，不可合併。這是為了方便核對各場景的預算使用狀況。' },
+    q:'下列哪些交通費「不可以」報帳？（複選）',
+    opts:['交通罰單','大台北地區個人上下班的油資、過路費、停車費','沒有事先跟製片討論過的私家車費用','劇組車輛跑道具的油資（有打統編、車號）'],
+    ans:[0,1,2], page:'p.18',
+    exp:'罰單、大台北地區上下班交通費、沒事先跟製片討論的私家車費用都不能報。劇組車輛跑道具的油資，單據合格就可以報。' },
+  { id:19, type:'multi',
+    q:'填寫勞務報酬單時，下列哪些是正確的？（複選）',
+    opts:['領款人要親筆簽名','要附身分證正反面影本及手機號碼','勞報單日期請不要填寫','寫錯時在塗改處簽名就可以'],
+    ans:[0,1,2], page:'p.28',
+    exp:'勞報單任何塗改都無效，要重新填一張。親筆簽名、身分證影本、手機號碼都要有，日期不要填。' },
+  { id:20, type:'multi',
+    q:'關於「免用統一發票收據」，下列哪些是正確的？（複選）',
+    opts:['要蓋免用發票專用章及負責人小章','單張上限 5,000 元，超過請分多張','店家沒填抬頭及統編，請留白，核銷前會批次蓋章','店家蓋「統一發票專用章」也可以'],
+    ans:[0,1,2], page:'p.31',
+    exp:'蓋「統一發票專用章」的店家要開統一發票，不能開收據，所以這種收據不合格。' },
+
   { id:21, type:'tf',
-    q:'計程車資在核銷時，必須附上乘車收據，除了收據上的固定資訊外，還必須用鉛筆加註搭乘起訖點、搭乘對象與搭乘事由。',
+    q:'過夜及假日停車費，每台車每天上限是 $250。',
     opts:['正確 (True)','錯誤 (False)'],
-    ans:[0], page:'p.9',
-    exp:'根據核銷須知第9頁，計程車資除收據本身資訊外，還必須用鉛筆加註搭乘起訖點（從哪到哪）、搭乘對象（誰搭）及搭乘事由（為何搭）。' },
+    ans:[0], page:'p.17',
+    exp:'本片規定過夜「及假日」停車費，每車每日上限 $250。' },
   { id:22, type:'tf',
-    q:'勞務報酬單簽名處，為了方便在戶外工作的同仁，可以由領款人以手機或平板「電子簽名」後列印繳交。',
+    q:'工作需要時，可以直接搭計程車，之後再附收據報帳就好。',
     opts:['正確 (True)','錯誤 (False)'],
-    ans:[1], page:'p.32',
-    exp:'根據核銷須知第32頁，勞務報酬單上的簽名必須由領款人親筆簽署，不接受電子簽名列印繳交。即使在戶外工作，也必須回來親自簽名。' },
+    ans:[1], page:'p.18',
+    exp:'本片規定搭計程車前要先跟製片討論，才可以報帳。' },
   { id:23, type:'tf',
-    q:'ETC 通行費在報帳時，除了提供通行費繳費紀錄之外，還必須印出「過站證明」，且兩者皆必須印有遠通電收電子憑證專用章。',
+    q:'前製期美術組的車輛要過夜停車時，請優先停在中影。',
     opts:['正確 (True)','錯誤 (False)'],
-    ans:[0], page:'p.9',
-    exp:'根據核銷須知第9頁，ETC 通行費核銷需同時提供通行費繳費紀錄及過站證明，且兩份文件皆須印有遠通電收電子憑證專用章，缺一不可。' },
+    ans:[0], page:'p.18',
+    exp:'前製期美術組車輛過夜，請優先安排停在中影。' },
   { id:24, type:'tf',
-    q:'開拍後的餐飲費補貼標準是早餐/宵夜 70 元、午餐/晚餐 90 元，申報時必須依照個人實際工作時間填寫餐費表。',
+    q:'美辦雜支屬於製作費，要跟小組的製作費一起交帳。',
     opts:['正確 (True)','錯誤 (False)'],
-    ans:[0], page:'p.15',
-    exp:'根據核銷須知第15頁，開拍後餐費補貼為早餐/宵夜 $70、午餐/晚餐 $90。申報時需依個人實際工作時間（以通告為準）填寫餐費表。' },
+    ans:[1], page:'p.6',
+    exp:'美辦雜支屬於生活費，跟餐費、交通費一樣以個人為單位交帳。' },
   { id:25, type:'tf',
-    q:'每週核銷的金額若很少（例如不到 100 元），可以累積多週再交給會計，不需每週回帳。',
+    q:'只要有打統編，用餐飲收據核銷道具費也可以。',
     opts:['正確 (True)','錯誤 (False)'],
-    ans:[1], page:'p.6, p.40',
-    exp:'根據核銷須知第6頁及第40頁，無論核銷金額多寡，每週都必須回帳。即使金額不到 $100，也不得累積多週後才交帳。' },
+    ans:[1], page:'p.31',
+    exp:'除了實際餐飲支出外，不可以用餐飲收據核銷其他科目。' },
   { id:26, type:'tf',
-    q:'勞務報酬單上的任何金額、個人資料，如果填寫錯誤有塗改，必須由所得人於塗改處簽名，否則該單據即為無效單據。',
+    q:'如果這週核銷金額很少，可以累積到下週再一起交。',
     opts:['正確 (True)','錯誤 (False)'],
-    ans:[1], page:'p.32',
-    exp:'根據核銷須知第32頁，勞務報酬單上一旦有任何塗改，無論是否在塗改處簽名確認，該單據即為無效，必須重新填寫一張新的勞務報酬單。' },
+    ans:[1], page:'p.6、p.35',
+    exp:'不論金額多少，每週都要回帳。' },
   { id:27, type:'tf',
-    q:'外幣付款核銷，核銷金額換算依據必須以「台灣銀行歷史匯率」中的「即期買入」匯率為換算標準。',
+    q:'發票沒打到統編，請店家補蓋店章就可以核銷。',
     opts:['正確 (True)','錯誤 (False)'],
-    ans:[1], page:'p.12, p.13',
-    exp:'根據核銷須知第12、13頁，外幣核銷須使用台灣銀行歷史匯率，換算基準為「即期賣出」匯率，而非「即期買入」。（公司對外採購站在買方立場，應以賣出價格計算）' },
+    ans:[1], page:'p.29',
+    exp:'漏打統編補蓋店章的發票是無效單據，請店家重新開立。' },
+  { id:28, type:'tf',
+    q:'用電子購票證明核銷高鐵票時，列印前一定要打上公司抬頭及統編。',
+    opts:['正確 (True)','錯誤 (False)'],
+    ans:[0], page:'p.24-25',
+    exp:'高鐵電子購票證明沒有打抬頭統編就不能核銷，請列印前確認。高鐵只補貼台鐵自強號的費用。' },
+  { id:29, type:'tf',
+    q:'電子發票要用 A4 列印，附上購物清單或交易明細，不需要裁切或黏貼。',
+    opts:['正確 (True)','錯誤 (False)'],
+    ans:[0], page:'p.32',
+    exp:'電子發票 A4 列印即可，不用裁切黏貼，但一定要附購物清單或交易明細。' },
+  { id:30, type:'tf',
+    q:'若要付錢給外籍人士，可以先付款，之後再告訴會計。',
+    opts:['正確 (True)','錯誤 (False)'],
+    ans:[1], page:'p.38',
+    exp:'外籍人士的扣繳規定不同，請在付款前先跟會計確認。' },
 ];
 
 /* ══ STATE ══ */
 const S = {
   name:      '',
   qi:        0,       // current question index (0-based)
-  answers:   Array(27).fill(0).map(()=>[]),
+  answers:   Array(QS.length).fill(0).map(()=>[]),
   submitted: null,    // { name, score, answers, submittedAt }
   subs:      [],      // all Firestore submissions
 };
@@ -670,7 +688,7 @@ window.doStartQuiz = function() {
   clearErr('cover-err');
   S.name    = n;
   S.qi      = 0;
-  S.answers = Array(27).fill(0).map(()=>[]);
+  S.answers = Array(QS.length).fill(0).map(()=>[]);
   renderQ(0);
   show('screen-quiz');
 };
@@ -715,10 +733,10 @@ document.getElementById('overlay-admin').addEventListener('click', e => {
 /* ══ QUIZ ══ */
 function renderQ(i) {
   const q   = QS[i];
-  const pct = Math.round(i/27*100);
-  document.getElementById('quiz-count').textContent = `${i+1} / 27`;
+  const pct = Math.round(i/QS.length*100);
+  document.getElementById('quiz-count').textContent = `${i+1} / ${QS.length}`;
   document.getElementById('prog-fill').style.width   = pct + '%';
-  document.getElementById('btn-next').textContent   = i===26 ? '交卷' : '下一題';
+  document.getElementById('btn-next').textContent   = i===QS.length-1 ? '交卷' : '下一題';
 
   const typeLabel = {single:'單選題', multi:'多選題', tf:'是非題'}[q.type];
   const badgeCls  = {single:'q-single', multi:'q-multi', tf:'q-tf'}[q.type];
@@ -755,7 +773,7 @@ window.pickOpt = function(qi, oi) {
 
 window.doNext = async function() {
   if (S.answers[S.qi].length===0) return;
-  if (S.qi===26) { await doSubmit(); return; }
+  if (S.qi===QS.length-1) { await doSubmit(); return; }
   S.qi++;
   renderQ(S.qi);
   window.scrollTo(0,0);
@@ -770,7 +788,7 @@ async function doSubmit() {
   QS.forEach((q,i) => { if (grade(q,S.answers[i])) score++; });
 
   // Firestore 不支援巢狀陣列，將每題答案序列化為逗號字串（如 "0,2"）
-  const rec = { name: S.name, score, total:27, answers: S.answers.map(a=>a.join(',')), submittedAt: serverTimestamp ? serverTimestamp() : null };
+  const rec = { name: S.name, score, total:QS.length, quiz:QUIZ_ID, answers: S.answers.map(a=>a.join(',')), submittedAt: serverTimestamp ? serverTimestamp() : null };
   if (db) {
     try {
       await addDoc(collection(db,'quizResults'), rec);
@@ -801,12 +819,12 @@ function buildResult() {
 
   if (d) {
     // 受測者模式
-    const pct = Math.round(d.score/27*100);
+    const pct = Math.round(d.score/QS.length*100);
     const pass = pct >= PASS_PCT*100;
     document.getElementById('r-hero').innerHTML =
       `<div class="hero-name">${d.name} 的測驗成績</div>
        <div class="hero-score">${d.score}</div>
-       <div class="hero-total">/ 27 題</div>
+       <div class="hero-total">/ ${QS.length} 題</div>
        <div class="hero-pct">${pct}%</div>
        <div class="hero-badge ${pass?'badge-pass':'badge-fail'}">${pass?'🎉 及格（80% 以上）':'❌ 未及格（需達 80% 以上）'}</div>`;
     document.getElementById('r-reviews').innerHTML =
@@ -892,7 +910,7 @@ function buildRanks(containerId, myName) {
     return `<div class="rank-row ${me?'me':''}">
       <div class="rank-num ${rc}">${['🥇','🥈','🥉'][i]||i+1}</div>
       <div class="rank-name">${p.name}${me?' <span style="color:var(--accent);font-size:.75rem;">（你）</span>':''}</div>
-      <div class="rank-score">${p.score}/27 · ${Math.round(p.score/27*100)}%</div>
+      <div class="rank-score">${p.score}/${QS.length} · ${Math.round(p.score/QS.length*100)}%</div>
     </div>`;
   }).join('');
 }
@@ -916,6 +934,7 @@ async function loadSubs() {
       const answers = (raw.answers||[]).map(a =>
         typeof a === 'string' ? (a==='' ? [] : a.split(',').map(Number)) : (Array.isArray(a) ? a : [])
       );
+      if (raw.quiz !== QUIZ_ID) return; // 只顯示本片的作答紀錄
       S.subs.push({ id:d.id, ...raw, answers });
     });
   } catch(e) {
@@ -934,8 +953,8 @@ function buildReport() {
   }
 
   const unique = [...new Set(subs.map(s=>s.name))];
-  const avgPct = Math.round(subs.reduce((a,b)=>a+b.score,0)/subs.length/27*100);
-  const passed = subs.filter(s=>s.score/27>=PASS_PCT).length;
+  const avgPct = Math.round(subs.reduce((a,b)=>a+b.score,0)/subs.length/QS.length*100);
+  const passed = subs.filter(s=>s.score/QS.length>=PASS_PCT).length;
 
   const best = {};
   subs.forEach(s=>{ if(!best[s.name]||s.score>best[s.name].score) best[s.name]=s; });
@@ -967,8 +986,8 @@ function buildReport() {
             return `<tr>
               <td>${['🥇','🥈','🥉'][i]||i+1}</td>
               <td><strong>${p.name}</strong></td>
-              <td><strong>${p.score}/27</strong></td>
-              <td>${Math.round(p.score/27*100)}</td>
+              <td><strong>${p.score}/${QS.length}</strong></td>
+              <td>${Math.round(p.score/QS.length*100)}</td>
               <td style="color:var(--muted);font-size:.78rem">${t}</td>
             </tr>`;
           }).join('')}</tbody>
@@ -1019,7 +1038,7 @@ function buildReport() {
           <div class="hist-head" onclick="this.nextElementSibling.classList.toggle('closed')">
             <div>
               <span class="hist-name">${name}</span>
-              <span class="hist-meta" style="margin-left:8px">最高 ${best}/27 · ${Math.round(best/27*100)}%</span>
+              <span class="hist-meta" style="margin-left:8px">最高 ${best}/${QS.length} · ${Math.round(best/QS.length*100)}%</span>
             </div>
             <span class="hist-count">${attempts.length} 次 ▾</span>
           </div>
@@ -1028,7 +1047,7 @@ function buildReport() {
               const t = a.submittedAt ? new Date(a.submittedAt.seconds*1000).toLocaleString('zh-TW') : '--';
               return `<div class="hist-row">
                 <span>第 ${desc.length-j} 次</span>
-                <span class="hist-sc">${a.score}/27（${Math.round(a.score/27*100)}%）</span>
+                <span class="hist-sc">${a.score}/${QS.length}（${Math.round(a.score/QS.length*100)}%）</span>
                 <span class="hist-time">${t}</span>
                 <button onclick="deleteRecord('${a.id}')" style="margin-left:auto;padding:2px 10px;font-size:.75rem;border:1px solid #f87171;background:transparent;color:#f87171;border-radius:6px;cursor:pointer;" title="刪除此筆紀錄">🗑</button>
               </div>`;
