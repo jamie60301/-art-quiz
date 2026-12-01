@@ -516,7 +516,7 @@ const QS = [
     ans:[2], page:'p.10',
     exp:'本片的報帳照片請上傳到「03報帳相關 > 05報帳照片」，檔名要和單據金額相符，金額不要加千分位逗號。' },
   { id:12, type:'single',
-    q:'租用車輛的汽車責任險由組員先付現金，核銷時要附什麼？',
+    q:'租用車輛的汽車責任險核銷時要附什麼？',
     opts:['收據影本就可以','收據正本及正式保單，電子保單請用彩色列印','電子保單用黑白列印就可以','只要在收據背面寫上保單號碼'],
     ans:[1], page:'p.18',
     exp:'汽車責任險核銷要附收據正本和正式保單；電子保單請用彩色列印。保險屬於生活費。' },
@@ -868,7 +868,7 @@ function buildResult() {
             <div class="rv-user">您的答案：${userStr}</div>
             ${!ok?`<div class="rv-correct">✓ 正確答案：${correctStr}</div>`:''}
           </div>
-          <div class="rv-explain">${q.exp}<br><span class="rv-page" style="display:block;text-align:right;">出處：核銷須知 簡報版 ${q.page}</span></div>
+          <div class="rv-explain">${q.exp}<br><span class="rv-page" style="display:block;text-align:right;">出處：核銷須知 ${q.page}</span></div>
         </div>`;
       }).join('');
   } else {
@@ -897,7 +897,7 @@ function buildResult() {
               <div style="margin-top:10px;">${optsHtml}</div>
             </div>
           </div>
-          <div class="rv-explain" style="margin-top:10px;">${q.exp}<br><span class="rv-page" style="display:block;text-align:right;">出處：核銷須知 簡報版 ${q.page}</span></div>
+          <div class="rv-explain" style="margin-top:10px;">${q.exp}<br><span class="rv-page" style="display:block;text-align:right;">出處：核銷須知 ${q.page}</span></div>
         </div>`;
       }).join('');
   }
