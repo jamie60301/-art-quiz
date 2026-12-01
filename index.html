@@ -281,6 +281,22 @@ input:-webkit-autofill:focus {
 .hist-time { color: var(--muted); font-size: .78rem; }
 .hist-sc   { font-weight: 700; }
 
+
+/* ── 展開明細 ── */
+.tog-btn { width:26px; height:26px; border-radius:6px; border:1px solid var(--border); background:var(--card); color:var(--text); font-weight:700; font-size:1rem; line-height:1; cursor:pointer; flex-shrink:0; }
+.tog-btn:hover { background:var(--bg); }
+.det { padding:10px 16px 14px; border-top:1px dashed var(--border); background:var(--card); }
+.det-q { margin-bottom:14px; }
+.det-q:last-child { margin-bottom:0; }
+.det-meta { font-size:.75rem; color:var(--muted); margin-bottom:2px; }
+.det-title { font-weight:700; font-size:.88rem; margin-bottom:6px; line-height:1.5; }
+.det-opt { font-size:.83rem; padding:5px 10px; border-radius:6px; margin-bottom:4px; border:1px solid var(--border); }
+.det-opt.ok { background:#ecfdf5; border-color:#34d399; color:#065f46; font-weight:600; }
+.det-opt.bad { background:#fef2f2; border-color:#f87171; color:#991b1b; }
+.det-sum { font-size:.8rem; margin-top:6px; line-height:1.6; }
+.det-sum b.g { color:#059669; } .det-sum b.r { color:#dc2626; }
+.det-none { font-size:.83rem; color:var(--muted); }
+
 /* ── MODAL ── */
 .overlay {
   position: fixed; inset: 0; background: rgba(0,0,0,.45);
@@ -1039,15 +1055,20 @@ function buildReport() {
     <div class="rpt-section">
       <div class="rpt-title">🔥 錯誤率最高的五題</div>
       <div class="top5-list">
-        ${top5err.map((r,idx)=>`
-          <div class="top5-row">
+        ${top5err.map((r,idx)=>{
+          const id = 'det' + (++_detN);
+          return `<div style="background:var(--card);border-radius:12px;box-shadow:var(--shadow);margin-bottom:8px;overflow:hidden;">
+          <div class="top5-row" style="margin:0;box-shadow:none;">
             <div class="t5-num">#${idx+1}</div>
             <div class="t5-info">
               <div class="t5-id">第 ${r.q.id} 題</div>
               <div class="t5-q">${r.q.q.length>40?r.q.q.slice(0,40)+'…':r.q.q}</div>
             </div>
             <div class="t5-rate">${Math.round((1-r.rate)*100)}%<br><span style="font-size:.7rem;font-weight:400;color:var(--muted);">錯誤率</span></div>
-          </div>`).join('')}
+            <button class="tog-btn" onclick="togDet('${id}',this)" title="查看題目">+</button>
+          </div>
+          <div class="det" id="${id}" style="display:none">${qDetail(r.q)}</div>
+        </div>`;}).join('')}
       </div>
     </div>
 
@@ -1068,17 +1089,59 @@ function buildReport() {
           <div class="hist-rows">
             ${desc.map((a,j)=>{
               const t = a.submittedAt ? new Date(a.submittedAt.seconds*1000).toLocaleString('zh-TW') : '--';
+              const wrongQs = QS.map((q,i)=>({q, ua:a.answers[i]||[]})).filter(x=>!grade(x.q,x.ua));
+              const id = 'det' + (++_detN);
               return `<div class="hist-row">
                 <span>第 ${desc.length-j} 次</span>
                 <span class="hist-sc">${a.score}/${QS.length}（${Math.round(a.score/QS.length*100)}%）</span>
                 <span class="hist-time">${t}</span>
-                <button onclick="deleteRecord('${a.id}')" style="margin-left:auto;padding:2px 10px;font-size:.75rem;border:1px solid #f87171;background:transparent;color:#f87171;border-radius:6px;cursor:pointer;" title="刪除此筆紀錄">🗑</button>
-              </div>`;
+                <span style="margin-left:auto;display:flex;gap:6px;align-items:center;">
+                  <span style="font-size:.75rem;color:var(--muted);">錯 ${wrongQs.length} 題</span>
+                  <button class="tog-btn" onclick="togDet('${id}',this)" title="查看答錯的題目">+</button>
+                  <button onclick="deleteRecord('${a.id}')" style="padding:2px 10px;font-size:.75rem;border:1px solid #f87171;background:transparent;color:#f87171;border-radius:6px;cursor:pointer;" title="刪除此筆紀錄">🗑</button>
+                </span>
+              </div>
+              <div class="det" id="${id}" style="display:none">${wrongQs.length ? wrongQs.map(x=>qDetail(x.q,x.ua)).join('') : '<div class="det-none">全部答對 🎉</div>'}</div>`;
             }).join('')}
           </div>
         </div>`;
       }).join('')}
     </div>`;
+}
+
+
+/* ══ 展開明細（管理員報告） ══ */
+let _detN = 0;
+window.togDet = function(id, btn) {
+  const el = document.getElementById(id);
+  const open = el.style.display === 'none';
+  el.style.display = open ? 'block' : 'none';
+  btn.textContent = open ? '−' : '+';
+};
+function optLabel(q, i) {
+  return q.type === 'tf' ? q.opts[i].replace(/\s*\(.*\)$/, '') : 'ABCD'[i] + '. ' + q.opts[i];
+}
+function ansText(q, arr) {
+  if (!arr || !arr.length) return '未作答';
+  return [...arr].sort((a,b)=>a-b).map(i => q.type === 'tf' ? optLabel(q,i) : 'ABCD'[i]).join('、');
+}
+/* ua 有傳入時，標出作答者選的選項 */
+function qDetail(q, ua) {
+  const typeMap = {single:'單選', multi:'多選', tf:'是非'};
+  const opts = q.opts.map((o,i) => {
+    const ok = q.ans.includes(i), picked = ua && ua.includes(i);
+    let cls = '', tag = '';
+    if (ok) { cls = 'ok'; tag += ' ✓ 正確答案'; }
+    if (picked && !ok) { cls = 'bad'; tag += ' ✗ 他選的'; }
+    else if (picked && ok) { tag += '（他有選）'; }
+    return `<div class="det-opt ${cls}">${optLabel(q,i)}${tag}</div>`;
+  }).join('');
+  const sum = ua
+    ? `<div class="det-sum">正確答案：<b class="g">${ansText(q,q.ans)}</b>　他的選擇：<b class="r">${ansText(q,ua)}</b></div>`
+    : `<div class="det-sum">正確答案：<b class="g">${ansText(q,q.ans)}</b></div>`;
+  return `<div class="det-q">
+    <div class="det-meta">第 ${q.id} 題 ● ${typeMap[q.type]}　出處：核銷須知 ${q.page}</div>
+    <div class="det-title">${q.q}</div>${opts}${sum}</div>`;
 }
 
 /* ══ DELETE RECORD ══ */
